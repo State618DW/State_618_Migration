@@ -53,6 +53,10 @@
         throw new Error("Migration Score must be a valid non-negative number.");
       }
       const rawScore = String(formData.get("migration_score") ?? "").trim();
+      const migrationScore = rawScore === "" ? null : Number(rawScore);
+      if (migrationScore !== null && (!Number.isFinite(migrationScore) || migrationScore < 0)) {
+        throw new Error("Migration Score must be a valid non-negative number.");
+      }
       const files = imageInput ? Array.from(imageInput.files || []) : [];
       const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
 

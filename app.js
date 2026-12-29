@@ -48,6 +48,11 @@
 
     try {
       const formData = new FormData(form);
+	  const scoreInput = form.elements["migration_score"];
+      if (!scoreInput || !scoreInput.validity.valid) {
+        throw new Error("Migration Score must be a valid non-negative number.");
+      }
+      const rawScore = String(formData.get("migration_score") ?? "").trim();
       const files = imageInput ? Array.from(imageInput.files || []) : [];
       const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
 
@@ -76,6 +81,7 @@
         preferred_clan: getText("preferred_clan"),
         backup_clan: getText("backup_clan"),
         watchtower_level: getText("watchtower_level"),
+		migration_score: migrationScore,
         // Keep powers as text so values such as 250M remain valid and unchanged.
         overall_power: getText("overall_power"),
         first_march_power: getText("first_march_power"),

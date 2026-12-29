@@ -356,6 +356,24 @@ const translations = {
 /* =========================================
    TRANSLATION ENGINE
    ========================================= */
+   const migrationScoreLabels = {
+  "en": "Migration Score",
+  "ko": "이민 점수",
+  "zh-TW": "移民評分",
+  "zh-CN": "移民评分",
+  "ja": "移民スコア",
+  "th": "คะแนนการย้ายเซิร์ฟเวอร์",
+  "es": "Puntuación de migración",
+  "pt": "Pontuação de migração",
+  "fr": "Score de migration",
+  "de": "Migrationspunktzahl",
+  "it": "Punteggio migrazione",
+  "tr": "Göç puanı",
+  "ru": "Баллы миграции",
+  "ar": "درجة الهجرة",
+  "vi": "Điểm di cư",
+  "id": "Skor migrasi"
+};
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -420,6 +438,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setFieldLabel("preferred_clan", t.preferredClan);
     setFieldLabel("backup_clan", t.backupClan);
     setFieldLabel("watchtower_level", t.watchtower);
+	setFieldLabel("migration_score", migrationScoreLabels[language] || migrationScoreLabels.en);
     setFieldLabel("overall_power", t.overallPower);
     setFieldLabel("first_march_power", t.firstMarch);
     setFieldLabel("second_march_power", t.secondMarch);
